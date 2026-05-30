@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spice & Soul | Premium Dining Experience</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Playfair+Display:wght@700&display=swap"
+        rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="bg-dark text-white">
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand text-primary fw-bold" href="#">SPICE & SOUL</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto text-uppercase fw-semibold">
+                    <li class="nav-item"><a class="nav-link active" href="#home" id="nav-home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about" id="nav-about">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#services" id="nav-services">Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contacts" id="nav-contacts">Contacts</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header id="home" class="hero-section d-flex align-items-center">
+        <div class="container text-center">
+            <h1 class="display-1 fw-bold mb-4">Exquisite <span class="text-primary">Flavors</span></h1>
+            <p class="lead mb-5">Experience the ultimate culinary journey with our handcrafted dishes.</p>
+            <a href="#menu" class="btn btn-primary btn-lg px-5 py-3 rounded-pill fw-bold">Explore Menu</a>
+        </div>
+    </header>
+
+    <!-- Categories Section -->
+    <section id="menu" class="py-5">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="display-4 fw-bold">Our <span class="text-primary">Menu</span></h2>
+                <div class="heading-line mx-auto"></div>
+            </div>
+
+            <div class="row g-4 mb-5" id="categories-container">
+                <!-- Category Cards will be injected here -->
+                <div class="col-md-3">
+                    <div class="category-card" onclick="filterMenu('south-indian')" id="cat-south-indian">
+                        <img src="https://images.unsplash.com/photo-1589301760014-d929f3979dbc?q=80&w=2070&auto=format&fit=crop"
+                            alt="South Indian" class="category-img">
+                        <div class="category-overlay">
+                            <h3>South Indian</h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="category-card" onclick="filterMenu('veg')" id="cat-veg">
+                        <img src="assets/veg.png" alt="Veg" class="category-img">
+                        <div class="category-overlay">
+                            <h3>Vegetarian</h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="category-card" onclick="filterMenu('nonveg')" id="cat-nonveg">
+                        <img src="assets/nonveg.png" alt="Non-Veg" class="category-img">
+                        <div class="category-overlay">
+                            <h3>Non-Veg</h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="category-card" onclick="filterMenu('chinese')" id="cat-chinese">
+                        <img src="assets/chinese.png" alt="Chinese" class="category-img">
+                        <div class="category-overlay">
+                            <h3>Chinese</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Menu Grid -->
+            <div class="row g-4" id="menu-grid">
+                <!-- Menu Items will be injected here by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-5 bg-black">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <h2 class="display-5 fw-bold mb-4">The Art of <span class="text-primary">Taste</span></h2>
+                    <p class="text-secondary fs-5">We bring you the finest ingredients and traditional recipes
+                        reimagined for the modern palate. Every dish is a story of passion and heritage.</p>
+                </div>
+                <div class="col-lg-6 mt-4 mt-lg-0">
+                    <div class="about-img-container">
+                        <img src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?q=80&w=2070&auto=format&fit=crop"
+                            alt="Chef" class="img-fluid rounded shadow-lg">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contacts" class="py-5 bg-dark border-top border-secondary">
+        <div class="container text-center">
+            <h3 class="text-primary fw-bold mb-4">SPICE & SOUL</h3>
+            <div class="row mt-4">
+                <div class="col-md-4">
+                    <h5>Location</h5>
+                    <p class="text-secondary">123 Culinary St, Flavor Town</p>
+                </div>
+                <div class="col-md-4">
+                    <h5>Hours</h5>
+                    <p class="text-secondary">Mon - Sun: 11 AM - 11 PM</p>
+                </div>
+                <div class="col-md-4">
+                    <h5>Contact</h5>
+                    <p class="text-secondary">+1 234 567 890</p>
+                </div>
+            </div>
+            <p class="mt-5 text-secondary small">© 2026 Spice & Soul. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Dish Detail Modal -->
+    <div class="modal fade" id="dishModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content bg-black border border-secondary text-white">
+                <div class="modal-header border-secondary">
+                    <h5 class="modal-title fs-3 fw-bold" id="modalTitle">Dish Name</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <img src="" id="modalImg" class="img-fluid rounded mb-3" alt="">
+                        </div>
+                        <div class="col-md-6">
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <span class="badge bg-primary fs-5" id="modalPrice">$0.00</span>
+                            </div>
+                            <p class="text-secondary lead" id="modalDetail">Detail view description will appear here.
+                            </p>
+                            <div class="mt-4 d-grid">
+                                <button class="btn btn-primary btn-lg" onclick="placeOrder()">Order Now</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="script.js"></script>
+</body>
+
+</html>

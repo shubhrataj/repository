@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Neon Trails</title>
+
+<style>
+body {
+  margin: 0;
+  overflow: hidden;
+  background: black;
+  font-family: sans-serif;
+}
+
+#overlay {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: white;
+  text-align: center;
+  z-index: 10;
+}
+
+#startBtn {
+  margin-top: 20px;
+  padding: 12px 30px;
+  border-radius: 30px;
+  border: 1px solid white;
+  background: transparent;
+  color: white;
+  cursor: pointer;
+}
+
+canvas {
+  display: block;
+}
+</style>
+</head>
+
+<body>
+
+<div id="overlay">
+  <h1>Neon Trails ✨</h1>
+  <p>Touch and drag the screen</p>
+  <button id="startBtn">Start</button>
+</div>
+
+<canvas id="canvas"></canvas>
+
+<script>
+const canvas = document.getElementById("canvas");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let started = false;
+let hue = 0;
+
+window.addEventListener("resize", () => {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+});
+
+let points = [];
+
+function addPoint(x, y) {
+  points.push({ x, y });
+  if (points.length > 50) points.shift();
+}
+
+function draw() {
+  if (!started) return;
+
+  ctx.fillStyle = "rgba(0,0,0,0.1)";
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+  ctx.lineWidth = 4;
+  ctx.lineCap = "round";
+
+  for (let i = 0; i < points.length - 1; i++) {
+    ctx.beginPath();
+    ctx.strokeStyle = `hsl(${hue}, 100%, 60%)`;
+
+    ctx.shadowBlur = 15;
+    ctx.shadowColor = ctx.strokeStyle;
+
+    ctx.moveTo(points[i].x, points[i].y);
+    ctx.lineTo(points[i + 1].x, points[i + 1].y);
+    ctx.stroke();
+  }
+
+  hue += 2;
+  requestAnimationFrame(draw);
+}
+
+// mouse
+window.addEventListener("mousemove", e => {
+  addPoint(e.clientX, e.clientY);
+});
+
+// touch
+window.addEventListener("touchmove", e => {
+  addPoint(e.touches[0].clientX, e.touches[0].clientY);
+});
+
+// start
+document.getElementById("startBtn").onclick = () => {
+  document.getElementById("overlay").style.display = "none";
+  started = true;
+  draw();
+};
+</script>
+
+</body>
+</html>

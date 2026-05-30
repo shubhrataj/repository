@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Atomic Flow</title>
+
+<style>
+body {
+  margin: 0;
+  overflow: hidden;
+  background: black;
+  font-family: sans-serif;
+}
+
+/* instruction text */
+#overlay {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: white;
+  text-align: center;
+  z-index: 10;
+  animation: fadeIn 1.5s ease;
+}
+
+#startBtn {
+  margin-top: 20px;
+  padding: 12px 30px;
+  border-radius: 30px;
+  border: 1px solid white;
+  background: transparent;
+  color: white;
+  font-size: 18px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+#startBtn:hover {
+  background: white;
+  color: black;
+}
+
+canvas {
+  display: block;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+</style>
+</head>
+
+<body>
+
+<div id="overlay">
+  <h1>Atomic Flow ⚛️</h1>
+  <p>Touch and drag the screen</p>
+  <button id="startBtn">Start</button>
+</div>
+
+<canvas id="canvas"></canvas>
+<script>
+const canvas = document.getElementById("canvas");
+const ctx = canvas.getContext("2d");
+
+let particles = [];
+let mouse = { x: null, y: null };
+let started = false;
+let attracting = false; // when holding
+let burst = false;      // burst state
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+window.addEventListener("resize", () => {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+});
+
+class Particle {
+  constructor() {
+    this.x = Math.random() * canvas.width;
+    this.y = Math.random() * canvas.height;
+    this.vx = (Math.random() - 0.5) * 0.5;
+    this.vy = (Math.random() - 0.5) * 0.5;
+    this.size = Math.random() * 1 + 0.3;
+    this.hue = Math.random() * 360;
+  }
+
+  update() {
+    if (attracting && mouse.x && mouse.y) {
+      // 🔥 STRONG pull toward cursor
+      let dx = mouse.x - this.x;
+      let dy = mouse.y - this.y;
+      let dist = Math.sqrt(dx * dx + dy * dy);
+
+      if (dist > 1) {
+        // attraction
+        this.vx += dx * 0.01;
+        this.vy += dy * 0.01;
+
+        // 🔥 ORBIT effect (perpendicular force)
+        this.vx += -dy * 0.002;
+        this.vy += dx * 0.002;
+      }
+    }
+
+    if (burst) {
+      // 🔥 EXPLOSION outward
+      let dx = this.x - mouse.x;
+      let dy = this.y - mouse.y;
+      let dist = Math.sqrt(dx * dx + dy * dy) + 0.01;
+
+      this.vx += (dx / dist) * 2;
+      this.vy += (dy / dist) * 2;
+    }
+
+    // move
+    this.x += this.vx;
+    this.y += this.vy;
+
+    // friction
+    this.vx *= 0.96;
+    this.vy *= 0.96;
+
+    // wrap edges
+    if (this.x < 0) this.x = canvas.width;
+    if (this.x > canvas.width) this.x = 0;
+    if (this.y < 0) this.y = canvas.height;
+    if (this.y > canvas.height) this.y = 0;
+  }
+
+  draw() {
+    ctx.beginPath();
+    ctx.fillStyle = `hsl(${this.hue}, 100%, 60%)`;
+    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+    ctx.fill();
+  }
+}
+
+// MANY particles
+for (let i = 0; i < 1000; i++) {
+  particles.push(new Particle());
+}
+
+// mouse + touch tracking
+function setMouse(x, y) {
+  mouse.x = x;
+  mouse.y = y;
+}
+
+window.addEventListener("mousemove", e => setMouse(e.clientX, e.clientY));
+window.addEventListener("touchmove", e => {
+  setMouse(e.touches[0].clientX, e.touches[0].clientY);
+});
+
+// 🔥 HOLD = attract
+window.addEventListener("mousedown", () => {
+  attracting = true;
+  burst = false;
+});
+
+window.addEventListener("touchstart", (e) => {
+  setMouse(e.touches[0].clientX, e.touches[0].clientY);
+  attracting = true;
+  burst = false;
+});
+
+// 🔥 RELEASE = burst
+window.addEventListener("mouseup", () => {
+  attracting = false;
+  burst = true;
+
+  // stop burst after short time
+  setTimeout(() => burst = false, 300);
+});
+
+window.addEventListener("touchend", () => {
+  attracting = false;
+  burst = true;
+  setTimeout(() => burst = false, 300);
+});
+
+// animation
+function animate() {
+  if (!started) return;
+
+  ctx.fillStyle = "rgba(0,0,0,0.08)";
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+  particles.forEach(p => {
+    p.update();
+    p.draw();
+  });
+
+  requestAnimationFrame(animate);
+}
+
+// start button
+document.getElementById("startBtn").onclick = () => {
+  document.getElementById("overlay").style.display = "none";
+  started = true;
+  animate();
+};
+</script>
+
+</body>
+</html>
